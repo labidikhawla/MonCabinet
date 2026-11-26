@@ -94,15 +94,22 @@ public class PatientDashboardActivity extends AppCompatActivity {
         }
 
         GridView gridJours = findViewById(R.id.gridJours);
+        // singleChoice : c'est l'etat "active" du case qui vert la journee choisie.
+        gridJours.setChoiceMode(GridView.CHOICE_MODE_SINGLE);
         gridJours.setAdapter(new ArrayAdapter<>(this, R.layout.item_jour, libelles));
         gridJours.setOnItemClickListener((parent, view, position, id) -> {
             jourChoisi = joursIso.get(position);
+            gridJours.setItemChecked(position, true);
             chargerCreneaux();
         });
 
         jourChoisi = db.aujourdhui();
-        if (!joursIso.contains(jourChoisi)) jourChoisi = joursIso.get(0);
-        gridJours.setItemChecked(0, true);
+        int indice = joursIso.indexOf(jourChoisi);
+        if (indice < 0) {
+            jourChoisi = joursIso.get(0);
+            indice = 0;
+        }
+        gridJours.setItemChecked(indice, true);
         chargerCreneaux();
     }
 

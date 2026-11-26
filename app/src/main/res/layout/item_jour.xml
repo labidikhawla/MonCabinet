@@ -5,9 +5,10 @@
     android:id="@android:id/text1"
     android:layout_width="match_parent"
     android:layout_height="48dp"
-    android:background="@drawable/fond_carte"
+    android:background="@drawable/jour_sellection"
     android:gravity="center"
     android:maxLines="1"
     android:ellipsize="end"
+    android:textStyle="bold"
     android:textSize="14sp"
-    android:textColor="@color/text_primary" />
+    android:textColor="@color/text_sur_jour" />

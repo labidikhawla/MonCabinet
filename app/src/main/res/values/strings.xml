@@ -4,6 +4,7 @@
 
     <string name="titre_app">Mon Cabinet</string>
     <string name="sous_titre">Dr Abd Raouf Rachdi · Médecine générale · Sidi Bouzid. Prends rendez-vous sans appeler.</string>
+    <string name="sous_titre_court">Dr Abd Raouf Rachdi · Médecine générale · Sidi Bouzid</string>
 
     <!-- Ecran de connexion -->
     <string name="titre_connexion">Connexion</string>
@@ -24,13 +25,17 @@
     <string name="btn_inscrire">S\'inscrire</string>
 
     <!-- Tableau de bord patient -->
-    <string name="label_jours">Choisis un jour (GridView + ArrayAdapter)</string>
-    <string name="label_creneaux">Créneaux disponibles</string>
+    <string name="label_jours">Choisis ton jour</string>
+    <string name="label_creneaux">Créneaux de la journée</string>
+    <string name="caption_jours">GridView · ArrayAdapter</string>
+    <string name="caption_creneaux">GridView · BaseAdapter</string>
+    <string name="caption_rdv">ListView · BaseAdapter</string>
+    <string name="caption_spinner">Spinner · ArrayAdapter</string>
     <string name="legende_libre">Libre</string>
-    <string name="legende_pris">Déjà réservé</string>
-    <string name="legende_bloque">Fermé par le secrétariat</string>
-    <string name="legende_mien">Ma réservation</string>
-    <string name="btn_itineraire">Itinéraire vers le cabinet (API + WebView)</string>
+    <string name="legende_pris">Pris</string>
+    <string name="legende_bloque">Fermé</string>
+    <string name="legende_mien">Toi</string>
+    <string name="btn_itineraire">Itinéraire</string>
     <string name="btn_mes_rdv">Mes rendez-vous</string>
     <string name="btn_deconnexion">Déconnexion</string>
     <string name="titre_confirmation">Confirmer le rendez-vous</string>
@@ -50,8 +55,10 @@
     <string name="statut_source">Adresse géolocalisée par OpenStreetMap Nominatim, API publique sans clé.</string>
 
     <!-- Tableau de bord secretaire -->
-    <string name="titre_admin">Secrétariat · rendez-vous du cabinet</string>
-    <string name="label_rdv_jour">Rendez-vous du jour (ListView + BaseAdapter)</string>
+    <string name="titre_admin">Secrétariat</string>
+    <string name="sous_titre_admin">Rendez-vous du cabinet · la secrétaire annule, appelle ou ferme un créneau</string>
+    <string name="label_rdv_jour">Rendez-vous du jour</string>
+    <string name="label_journee">Journée affichée</string>
     <string name="label_patients">Patients inscrits</string>
     <string name="label_stats">Statistiques de la semaine</string>
     <string name="btn_generer">Générer les créneaux de la semaine</string>
@@ -61,6 +68,8 @@
     <string name="titre_webview">Carte du cabinet (OpenStreetMap)</string>
     <string name="btn_retour">Retour</string>
 
-    <string name="btn_doc_api">Réponse JSON de Nominatim (expliquée)</string>
+    <string name="btn_doc_api">Réponse JSON</string>
+    <string name="titre_api">API externe · OpenStreetMap</string>
+    <string name="caption_api">Nominatim sans clé, appelé dans un Thread</string>
 
 </resources>

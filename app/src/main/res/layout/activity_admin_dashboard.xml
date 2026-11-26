@@ -4,7 +4,7 @@
     android:layout_height="match_parent"
     android:background="@color/app_background"
     android:orientation="vertical"
-    android:padding="16dp">
+    android:padding="14dp">
 
     <TextView
         android:id="@+id/txtAdminTitre"
@@ -16,49 +16,102 @@
         android:textStyle="bold" />
 
     <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/sous_titre_admin"
+        android:textColor="@color/text_secondary"
+        android:textSize="12sp" />
+
+    <!-- Les statistiques changent a chaque operation : elles vivent dans une carte. -->
+    <TextView
         android:id="@+id/txtStats"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="4dp"
+        android:layout_marginTop="10dp"
+        android:background="@drawable/fond_carte"
+        android:padding="10dp"
         android:text="@string/label_stats"
-        android:textColor="@color/text_secondary"
+        android:textColor="@color/text_primary"
         android:textSize="@dimen/text_size_small" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:baselineAligned="false"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/label_journee"
+            android:textColor="@color/text_primary"
+            android:textSize="@dimen/text_size_medium"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom"
+            android:text="@string/caption_spinner"
+            android:textColor="@color/text_secondary"
+            android:textSize="10sp" />
+    </LinearLayout>
 
     <!-- Spinner rempli par un ArrayAdapter : un jour, une liste de rendez-vous. -->
     <Spinner
         android:id="@+id/spinnerJourAdmin"
         android:layout_width="match_parent"
-        android:layout_height="50dp"
-        android:layout_marginTop="14dp"
+        android:layout_height="48dp"
+        android:layout_marginTop="6dp"
         android:background="@drawable/fond_carte"
         android:padding="8dp" />
 
-    <TextView
-        android:layout_width="wrap_content"
+    <LinearLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="14dp"
-        android:text="@string/label_rdv_jour"
-        android:textColor="@color/text_primary"
-        android:textSize="@dimen/text_size_medium"
-        android:textStyle="bold" />
+        android:layout_marginTop="12dp"
+        android:baselineAligned="false"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/label_rdv_jour"
+            android:textColor="@color/text_primary"
+            android:textSize="@dimen/text_size_medium"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom"
+            android:text="@string/caption_rdv"
+            android:textColor="@color/text_secondary"
+            android:textSize="10sp" />
+    </LinearLayout>
 
     <ListView
         android:id="@+id/listRdvAdmin"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:layout_marginTop="8dp"
-        android:divider="@color/diviseur"
-        android:dividerHeight="8dp" />
+        android:layout_marginTop="6dp"
+        android:minHeight="150dp"
+        android:divider="@color/app_background"
+        android:dividerHeight="8dp"
+        android:scrollbars="none" />
 
     <TextView
         android:id="@+id/txtAideAdmin"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
+        android:layout_marginTop="6dp"
         android:text="Touche un rendez-vous pour l\'annuler, appeler le patient ou fermer le créneau."
         android:textColor="@color/text_secondary"
-        android:textSize="12sp" />
+        android:textSize="11sp" />
 
     <Button
         android:id="@+id/btnGenererSemaine"
@@ -69,16 +122,19 @@
 
     <Button
         android:id="@+id/btnPatients"
+        style="@style/Widget.Material3.Button.OutlinedButton"
         android:layout_width="match_parent"
-        android:layout_height="@dimen/button_height"
-        android:layout_marginTop="8dp"
+        android:layout_height="48dp"
+        android:layout_marginTop="6dp"
         android:text="@string/btn_tous_patients" />
 
     <Button
         android:id="@+id/btnAdminLogout"
+        style="@style/Widget.Material3.Button.TextButton"
         android:layout_width="match_parent"
-        android:layout_height="@dimen/button_height"
-        android:layout_marginTop="8dp"
-        android:text="@string/btn_deconnexion" />
+        android:layout_height="44dp"
+        android:layout_marginTop="2dp"
+        android:text="@string/btn_deconnexion"
+        android:textColor="@color/color_error" />
 
 </LinearLayout>
