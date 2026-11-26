@@ -54,6 +54,12 @@ https://nominatim.openstreetmap.org/search?q=Sidi+Bouzid&format=jsonv2&limit=1&c
 - les deux coordonnées obtenues servent à calculer la distance (formule de haversine) puis
   l'URL `https://www.openstreetmap.org/directions?...` affichée dans une `WebView`.
 
+Limite vérifiée sur le terrain : OpenStreetMap ne géocode pas les adresses tunisiennes au niveau de
+la rue (`Avenue Habib Bourguiba, Sidi Bouzid` répond `[]`). L'application géocode donc la **ville**
+du cabinet et garde son adresse complète pour l'affichage. La distance affichée est celle du vol
+d'oiseau (25 km entre Regueb et Sidi Bouzid) ; la page OpenStreetMap affiche la distance routière
+calculée par OSRM (39 km) — les deux mesures sont justes et ne disent pas la même chose.
+
 ## Thème clair / sombre
 
 `values/colors.xml` et `values-night/colors.xml` portent **les mêmes noms** de couleurs avec des
