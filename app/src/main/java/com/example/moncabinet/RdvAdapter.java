@@ -64,7 +64,7 @@ public class RdvAdapter extends BaseAdapter {
         h.motif.setText(rdv.getMotif());
         h.infos.setText(vueSecretaire ? rdv.getTelephone() + " · pris le " + datePrise
                 : "Dr Abd Raouf Rachdi · Sidi Bouzid");
-        h.jour.setText(vueSecretaire ? CabinetDbHelper.libelleJour(rdv.getJour()) : "y aller");
+        h.jour.setText(vueSecretaire ? CabinetDbHelper.libelleJour(rdv.getJour()) : "annuler");
         return convertView;
     }
 
