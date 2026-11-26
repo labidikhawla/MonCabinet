@@ -1,0 +1,7 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="Base.Theme.MonCabinet" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/vert_clair</item>
+        <item name="colorOnPrimary">@color/vert_fonce</item>
+        <item name="android:statusBarColor">@color/vert_fonce</item>
+    </style>
+</resources>

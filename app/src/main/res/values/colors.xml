@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Palette Mon Cabinet : vert medical, lisible en clair comme en nuit -->
+    <color name="vert_cabinet">#0E6B59</color>
+    <color name="vert_fonce">#08463A</color>
+    <color name="vert_clair">#2FA98F</color>
+    <color name="blanc">#FFFFFF</color>
+    <color name="gris">#718096</color>
+    <color name="fond">#F1F8F6</color>
+    <color name="carte">#FFFFFF</color>
+    <color name="texte">#16241F</color>
+    <color name="texte_doux">#5B6E67</color>
+    <color name="soleil">#E9A23B</color>
+    <color name="erreur">#C0392B</color>
+    <color name="diviseur">#D5E6E0</color>
+
+    <!-- Etats d'un creneau : meme nom en nuit, valeur adaptee dans values-night -->
+    <color name="creneau_libre">#2F9E6B</color>
+    <color name="creneau_pris">#D9534F</color>
+    <color name="creneau_bloque">#9AA5B1</color>
+    <color name="creneau_a_reserver">#E9A23B</color>
+
+    <!-- Noms utilises par les layouts -->
+    <color name="app_background">@color/fond</color>
+    <color name="primary">@color/vert_cabinet</color>
+    <color name="primary_variant">@color/vert_fonce</color>
+    <color name="accent">@color/vert_clair</color>
+    <color name="background">@color/fond</color>
+    <color name="card_background">@color/carte</color>
+    <color name="text_primary">@color/texte</color>
+    <color name="text_secondary">@color/texte_doux</color>
+    <color name="text_white">@color/blanc</color>
+    <color name="color_success">@color/creneau_libre</color>
+    <color name="color_warning">@color/creneau_a_reserver</color>
+    <color name="color_error">@color/erreur</color>
+</resources>

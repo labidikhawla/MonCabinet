@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Wilayas proposees a l'inscription : le cabinet recoit des patients de toute la region -->
+    <string-array name="wilayas">
+        <item>Sidi Bouzid</item>
+        <item>Kairouan</item>
+        <item>Sousse</item>
+        <item>Mahdia</item>
+        <item>Gabès</item>
+        <item>Tunis</item>
+    </string-array>
+
+    <!-- Motifs de consultation proposes dans le dialogue de reservation -->
+    <string-array name="motifs">
+        <item>Consultation générale</item>
+        <item>Suivi de traitement</item>
+        <item>Renouvellement ordonnance</item>
+        <item>Résultats d\'analyses</item>
+        <item>Urgence relative</item>
+    </string-array>
+</resources>

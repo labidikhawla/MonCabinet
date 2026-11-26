@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- memes noms que values/colors.xml, valeurs differentes :
+     Android choisit ce fichier des que le mode Nuit est active. -->
+<resources>
+    <color name="fond">#0E1512</color>
+    <color name="carte">#18241F</color>
+    <color name="texte">#E4F0EA</color>
+    <color name="texte_doux">#9DB3AA</color>
+    <color name="diviseur">#274036</color>
+
+    <!-- En nuit, les couleurs d'etats sont desaturees pour ne pas eblouir -->
+    <color name="creneau_libre">#1E7A50</color>
+    <color name="creneau_pris">#A83A36</color>
+    <color name="creneau_bloque">#4A5A52</color>
+    <color name="creneau_a_reserver">#B87A22</color>
+</resources>

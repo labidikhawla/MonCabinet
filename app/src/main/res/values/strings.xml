@@ -1,0 +1,64 @@
+<resources>
+
+    <string name="app_name">Mon Cabinet</string>
+
+    <string name="titre_app">Mon Cabinet</string>
+    <string name="sous_titre">Dr Abd Raouf Rachdi · Médecine générale · Sidi Bouzid. Prends rendez-vous sans appeler.</string>
+
+    <!-- Ecran de connexion -->
+    <string name="titre_connexion">Connexion</string>
+    <string name="btn_mode_sombre">Mode Sombre</string>
+    <string name="btn_mode_clair">Mode Clair</string>
+    <string name="hint_email">Adresse e-mail</string>
+    <string name="hint_mot_de_passe">Mot de passe</string>
+    <string name="btn_connexion">Se connecter</string>
+    <string name="btn_creer_compte">Créer un compte patient</string>
+    <string name="compte_admin">Compte secrétaire créé par la base SQLite : secretaire@cabinet.tn / Cabinet2026!</string>
+
+    <!-- Ecran d\'inscription -->
+    <string name="titre_register">Créer un compte patient</string>
+    <string name="hint_nom">Nom complet</string>
+    <string name="hint_telephone">Téléphone (ex : 98 123 456)</string>
+    <string name="hint_mot_de_passe_8">Mot de passe (8 caractères minimum)</string>
+    <string name="label_ville_preferee">Ta wilaya (sert à calculer l\'itinéraire)</string>
+    <string name="btn_inscrire">S\'inscrire</string>
+
+    <!-- Tableau de bord patient -->
+    <string name="label_jours">Choisis un jour (GridView + ArrayAdapter)</string>
+    <string name="label_creneaux">Créneaux disponibles</string>
+    <string name="legende_libre">Libre</string>
+    <string name="legende_pris">Déjà réservé</string>
+    <string name="legende_bloque">Fermé par le secrétariat</string>
+    <string name="legende_mien">Ma réservation</string>
+    <string name="btn_itineraire">Itinéraire vers le cabinet (API + WebView)</string>
+    <string name="btn_mes_rdv">Mes rendez-vous</string>
+    <string name="btn_deconnexion">Déconnexion</string>
+    <string name="titre_confirmation">Confirmer le rendez-vous</string>
+    <string name="label_motif">Motif de la consultation</string>
+    <string name="btn_confirmer">Confirmer</string>
+    <string name="btn_annuler_action">Annuler</string>
+
+    <string name="statut_initial">Choisis un jour, puis un créneau vert.</string>
+    <string name="statut_attente">Sélectionne un créneau libre.</string>
+    <string name="statut_reservation_ok">Rendez-vous enregistré.</string>
+    <string name="statut_pris">Ce créneau vient d\'être réservé par un autre patient.</string>
+    <string name="statut_bloque">Créneau fermé : le secrétariat ne reçoit pas à cette heure.</string>
+    <string name="statut_vide">Aucun rendez-vous enregistré pour l\'instant.</string>
+    <string name="statut_recherche">Localisation en cours…</string>
+    <string name="statut_ville_inconnue">Wilaya introuvable. Vérifie l\'orthographe.</string>
+    <string name="statut_hors_ligne">Impossible de joindre le serveur. Vérifie ta connexion.</string>
+    <string name="statut_source">Adresse géolocalisée par OpenStreetMap Nominatim, API publique sans clé.</string>
+
+    <!-- Tableau de bord secretaire -->
+    <string name="titre_admin">Secrétariat · rendez-vous du cabinet</string>
+    <string name="label_rdv_jour">Rendez-vous du jour (ListView + BaseAdapter)</string>
+    <string name="label_patients">Patients inscrits</string>
+    <string name="label_stats">Statistiques de la semaine</string>
+    <string name="btn_generer">Générer les créneaux de la semaine</string>
+    <string name="btn_tous_patients">Liste des patients</string>
+
+    <!-- WebView -->
+    <string name="titre_webview">Carte du cabinet (OpenStreetMap)</string>
+    <string name="btn_retour">Retour</string>
+
+</resources>
