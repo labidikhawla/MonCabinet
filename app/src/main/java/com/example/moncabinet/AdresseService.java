@@ -7,6 +7,7 @@ import org.json.JSONObject;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.UnsupportedEncodingException;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.net.URLEncoder;
@@ -34,7 +35,7 @@ public class AdresseService {
     private static final String REQUETE_CABINET = "Sidi Bouzid, Tunisie";
 
     private static Lieu cabinet;
-    private static String derniereUrlJson = URL_RECHERCHE + "?q=" + REQUETE_CABINET + "&format=jsonv2";
+    private static String derniereUrlJson = urlRecherche(REQUETE_CABINET);
 
     public static class LieuIntrouvable extends IOException {
         LieuIntrouvable() {
@@ -50,8 +51,7 @@ public class AdresseService {
 
     // A appeler depuis un Thread : une requete HTTP bloquante casse le fil UI.
     public static Lieu chercher(String texte) throws IOException {
-        String url = URL_RECHERCHE + "?q=" + URLEncoder.encode(texte, "UTF-8")
-                + "&format=jsonv2&limit=1&countrycodes=tn&accept-language=fr";
+        String url = urlRecherche(texte);
         derniereUrlJson = url;
         try {
             JSONArray resultats = new JSONArray(lire(url));
@@ -78,6 +78,22 @@ public class AdresseService {
 
     public static String urlReponseApi() {
         return derniereUrlJson;
+    }
+
+    // Le corps de la derniere reponse, brut, pour l'ecran "Reponse JSON".
+    public static String reponseBrute() throws IOException {
+        return lire(derniereUrlJson);
+    }
+
+    // Le texte libre doit etre encode ("Sidi Bouzid, Tunisie" contient une virgule et des espaces).
+    private static String urlRecherche(String texte) {
+        try {
+            return URL_RECHERCHE + "?q=" + URLEncoder.encode(texte, "UTF-8")
+                    + "&format=jsonv2&limit=1&countrycodes=tn&accept-language=fr";
+        } catch (UnsupportedEncodingException e) {
+            // UTF-8 est garanti par la plateforme : ce bloc ne peut pas se produire.
+            throw new IllegalStateException(e);
+        }
     }
 
     // Page de calcul d'itineraire d'OpenStreetMap : depart (le patient) -> arrivee (le cabinet).
