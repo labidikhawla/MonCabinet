@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Vue d'une journee dans la GridView du haut : c'est le layout que comprend un ArrayAdapter,
+     dont la racine doit porter @android:id/text1. -->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@android:id/text1"
+    android:layout_width="match_parent"
+    android:layout_height="48dp"
+    android:background="@drawable/fond_carte"
+    android:gravity="center"
+    android:maxLines="1"
+    android:ellipsize="end"
+    android:textSize="14sp"
+    android:textColor="@color/text_primary" />

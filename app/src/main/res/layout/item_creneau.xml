@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Cellule de la GridView des creneaux : vue recyclee par CreneauAdapter (ViewHolder). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="84dp"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:background="@drawable/cellule_libre"
+    android:padding="4dp">
+
+    <TextView
+        android:id="@+id/txtHeure"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="09:00"
+        android:textSize="17sp"
+        android:textStyle="bold"
+        android:textColor="@color/text_white" />
+
+    <TextView
+        android:id="@+id/txtEtat"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="libre"
+        android:textSize="11sp"
+        android:textColor="@color/text_white" />
+
+</LinearLayout>
