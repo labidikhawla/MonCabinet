@@ -75,7 +75,7 @@ public class CabinetDbHelper extends SQLiteOpenHelper {
         insererCompte(db, "Khawla Labidi", "secretaire@cabinet.tn", "98 45 12 30",
                 "Cabinet2026!", "Sidi Bouzid", Role.ADMIN);
         insererCompte(db, "Ahmed Ben Salah", "ahmed@gmail.com", "98 11 22 33",
-                "Patient123!", "Sidi Bouzid", Role.USER);
+                "Patient123!", "Regueb", Role.USER);
         insererCompte(db, "Salma Trabelsi", "salma@gmail.com", "99 55 44 22",
                 "Patient123!", "Kairouan", Role.USER);
         insererCompte(db, "Mehdi Kacem", "mehdi@gmail.com", "97 88 66 44",

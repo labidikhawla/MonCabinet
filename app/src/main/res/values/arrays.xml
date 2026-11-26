@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Wilayas proposees a l'inscription : le cabinet recoit des patients de toute la region -->
+    <!-- Localites proposees a l'inscription : le cabinet recoit des patients de toute la region.
+         Chacune doit etre geocodable par Nominatim, sinon l'itineraire echoue. -->
     <string-array name="wilayas">
         <item>Sidi Bouzid</item>
+        <item>Regueb</item>
         <item>Kairouan</item>
         <item>Sousse</item>
         <item>Mahdia</item>

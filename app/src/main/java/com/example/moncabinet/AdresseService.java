@@ -29,8 +29,12 @@ public class AdresseService {
     public static final String ADRESSE_CABINET = "Docteur Abd Raouf Rachdi, Médecin généraliste, Sidi Bouzid, Tunisie";
     public static final String TELEPHONE_CABINET = "+216 98 45 12 30";
 
+    // Le nom du medecin n'existe pas dans OpenStreetMap : la requete complete renvoie [].
+    // On geocode la ville, et on garde l'adresse du praticien pour l'affichage.
+    private static final String REQUETE_CABINET = "Sidi Bouzid, Tunisie";
+
     private static Lieu cabinet;
-    private static String derniereUrlJson = URL_RECHERCHE + "?q=" + ADRESSE_CABINET + "&format=jsonv2";
+    private static String derniereUrlJson = URL_RECHERCHE + "?q=" + REQUETE_CABINET + "&format=jsonv2";
 
     public static class LieuIntrouvable extends IOException {
         LieuIntrouvable() {
@@ -64,7 +68,11 @@ public class AdresseService {
     }
 
     public static Lieu cabinet() throws IOException {
-        if (cabinet == null) cabinet = chercher(ADRESSE_CABINET);
+        if (cabinet == null) {
+            Lieu ville = chercher(REQUETE_CABINET);
+            cabinet = new Lieu("Cabinet du Dr Rachdi", ADRESSE_CABINET,
+                    ville.getLatitude(), ville.getLongitude());
+        }
         return cabinet;
     }
 
@@ -122,8 +130,8 @@ public class AdresseService {
         }
     }
 
-    // Utile pour afficher « a 62 km du cabinet » avec un seul decimal.
+    // Le nombre de kilometres, arrondi a l'unite ("27 km").
     public static String distanceFormatee(double km) {
-        return String.format(Locale.FRANCE, "%.0f km", Math.round(km));
+        return String.format(Locale.FRANCE, "%.0f km", km);
     }
 }
