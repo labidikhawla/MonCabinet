@@ -11,6 +11,8 @@ import java.io.UnsupportedEncodingException;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.net.URLEncoder;
+import java.text.SimpleDateFormat;
+import java.util.Date;
 import java.util.Locale;
 
 // Couche reseau de l'application.
@@ -37,6 +39,10 @@ public class AdresseService {
     private static Lieu cabinet;
     private static String derniereUrlJson = urlRecherche(REQUETE_CABINET);
     private static String derniereReponseBrute;
+    // L'ecran « Reponse JSON » affiche la provenance de ce qu'il montre :
+    // reseau a l'instant, ou memoire de l'app. Sans cela, impossible de le prouver a l'oral.
+    private static String heureAppelReel;
+    private static boolean vientDuCache;
 
     public static class LieuIntrouvable extends IOException {
         LieuIntrouvable() {
@@ -56,7 +62,7 @@ public class AdresseService {
         derniereUrlJson = url;
         try {
             String corps = lire(url);
-            derniereReponseBrute = corps;
+            garderReponseReseau(corps);
             JSONArray resultats = new JSONArray(corps);
             if (resultats.length() == 0) throw new LieuIntrouvable();
             JSONObject lieu = resultats.optJSONObject(0);
@@ -85,9 +91,30 @@ public class AdresseService {
 
     // Le corps de la derniere reponse est garde en memoire : l'ecran « Reponse JSON » l'affiche
     // sans rappeler le serveur, donc instantanement et meme sans connexion.
+    // Nominatim n'autorise qu'un appel par seconde : le cache n'est pas un luxe.
     public static String reponseBrute() throws IOException {
-        if (derniereReponseBrute != null) return derniereReponseBrute;
-        return lire(derniereUrlJson);
+        if (derniereReponseBrute != null) {
+            vientDuCache = true;
+            return derniereReponseBrute;
+        }
+        String corps = lire(derniereUrlJson);
+        garderReponseReseau(corps);
+        return corps;
+    }
+
+    private static void garderReponseReseau(String corps) {
+        derniereReponseBrute = corps;
+        vientDuCache = false;
+        heureAppelReel = new SimpleDateFormat("HH:mm:ss", Locale.FRANCE).format(new Date());
+    }
+
+    public static boolean vientDuCache() {
+        return vientDuCache;
+    }
+
+    // "11:14:32", ou vide si aucun appel reel n'a encore eu lieu dans cette session.
+    public static String heureAppelReel() {
+        return heureAppelReel == null ? "" : heureAppelReel;
     }
 
     // Le texte libre doit etre encode ("Sidi Bouzid, Tunisie" contient une virgule et des espaces).

@@ -53,7 +53,10 @@ public class WebViewActivity extends AppCompatActivity {
         new Thread(() -> {
             String contenu;
             try {
-                contenu = pageExplicative(AdresseService.reponseBrute());
+                // Le drapeau « cache ou reseau » se decide dans reponseBrute() : a lire juste apres.
+                String json = AdresseService.reponseBrute();
+                contenu = pageExplicative(json, AdresseService.vientDuCache(),
+                        AdresseService.heureAppelReel());
             } catch (Exception e) {
                 String raison = e.getMessage() == null ? e.toString() : e.getMessage();
                 contenu = page("<h2>Réponse illisible</h2><p>" + chapper(raison)
@@ -67,9 +70,23 @@ public class WebViewActivity extends AppCompatActivity {
         }).start();
     }
 
-    private String pageExplicative(String jsonBrut) throws Exception {
+    private String pageExplicative(String jsonBrut, boolean enCache, String heureAppel) throws Exception {
         JSONArray resultats = new JSONArray(jsonBrut);
         StringBuilder corps = new StringBuilder();
+
+        // La provenance affichee ici est ce que l'etudiant doit pouvoir demontrer a l'oral :
+        // soit le serveur vient de repondre, soit l'app relit sa propre memoire.
+        String bandeau = enCache
+                ? "Réponse lue dans le <b>cache de l'app</b> — le serveur n'a <b>pas</b> été rappelé."
+                + (heureAppel.isEmpty() ? "" : " Dernier appel réel à <b>" + heureAppel + "</b>.")
+                : "Le serveur <b>vient de répondre</b> à cet appel (" + heureAppel + ").";
+        corps.append("<p class=\"src ").append(enCache ? "cache" : "reseau").append("\">")
+                .append(bandeau)
+                .append("<span class=s>Un seul appel par seconde est toléré par Nominatim : ")
+                .append(enCache
+                        ? "la réponse déjà reçue est gardée en mémoire, l'écran s'ouvre donc instantanément, même sans connexion."
+                        : "la réponse est ensuite gardée en mémoire, un second clic ne rappelle pas le serveur.")
+                .append("</span></p>");
 
         corps.append("<h2>1. La requête envoyée par l'app</h2>")
                 .append("<p class=url>").append(chapper(AdresseService.urlReponseApi())).append("</p>")
@@ -123,6 +140,11 @@ public class WebViewActivity extends AppCompatActivity {
                 + "td.c{font-family:monospace;white-space:nowrap}"
                 + "td.v{font-weight:bold}"
                 + ".url{font-family:monospace;font-size:13px;word-break:break-all;color:#0f766e}"
+                + ".src{border-left:6px solid;padding:10px 12px;margin:0 0 18px;font-size:14px}"
+                + ".src.reseau{border-color:#0E6B59;background:#E7F6EF;color:#0B4A3A}"
+                + ".src.cache{border-color:#E9A23B;background:#FDF3E3;color:#7A4E0E}"
+                + ".src .s{display:block;font-size:12px;font-weight:normal;margin-top:5px;color:"
+                + (sombre ? "#b9c2cb" : "#55606b") + "}"
                 + "pre{background:" + (sombre ? "#0a0d10" : "#f4f4f4") + ";padding:10px;overflow-x:auto;"
                 + "font-size:12px;white-space:pre-wrap;word-break:break-all;border:1px solid " + bord + "}"
                 + "</style></head><body>" + contenu + "</body></html>";
