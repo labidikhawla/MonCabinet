@@ -52,7 +52,12 @@ public class AdminDashboardActivity extends AppCompatActivity {
         btnGenerer.setOnClickListener(v -> {
             int cres = db.genererSemaine();
             txtStats.setText(db.statistiques());
-            Toast.makeText(this, cres + " créneau(x) ajouté(s) à l'agenda.", Toast.LENGTH_SHORT).show();
+            // Zero n'est pas une panne : les creneaux existent deja, l'insertion est ignoree
+            // pour ne jamais effacer un rendez-vous pris. Le message doit le dire.
+            Toast.makeText(this, cres > 0
+                            ? cres + " créneau(x) ajouté(s) à l'agenda."
+                            : "Rien à ajouter : les 6 prochains jours sont déjà dans l'agenda.",
+                    Toast.LENGTH_LONG).show();
             chargerJour();
         });
 
