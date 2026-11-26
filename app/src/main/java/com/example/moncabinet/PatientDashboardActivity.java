@@ -73,13 +73,6 @@ public class PatientDashboardActivity extends AppCompatActivity {
         Button btnItineraire = findViewById(R.id.btnItineraire);
         btnItineraire.setOnClickListener(v -> chercherItineraire());
 
-        Button btnJson = findViewById(R.id.btnJsonApi);
-        btnJson.setOnClickListener(v -> {
-            Intent intent = new Intent(this, WebViewActivity.class);
-            intent.putExtra("url", AdresseService.urlReponseApi());
-            startActivity(intent);
-        });
-
         Button btnLogout = findViewById(R.id.btnPatientLogout);
         btnLogout.setOnClickListener(v -> logout());
     }

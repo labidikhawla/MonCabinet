@@ -35,7 +35,7 @@
     <string name="legende_pris">Pris</string>
     <string name="legende_bloque">Fermé</string>
     <string name="legende_mien">Toi</string>
-    <string name="btn_itineraire">Itinéraire</string>
+    <string name="btn_itineraire">Où est le cabinet ?</string>
     <string name="btn_mes_rdv">Mes rendez-vous</string>
     <string name="btn_deconnexion">Déconnexion</string>
     <string name="titre_confirmation">Confirmer le rendez-vous</string>
@@ -68,7 +68,6 @@
     <string name="titre_webview">Carte du cabinet (OpenStreetMap)</string>
     <string name="btn_retour">Retour</string>
 
-    <string name="btn_doc_api">Réponse JSON</string>
     <string name="titre_api">API externe · OpenStreetMap</string>
     <string name="caption_api">Nominatim sans clé, appelé dans un Thread</string>
 

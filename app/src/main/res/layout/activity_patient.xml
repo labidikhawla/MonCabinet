@@ -194,29 +194,13 @@
         android:textColor="@color/text_secondary"
         android:textSize="10sp" />
 
-    <LinearLayout
+    <Button
+        android:id="@+id/btnItineraire"
+        style="@style/Widget.Material3.Button.OutlinedButton"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="48dp"
         android:layout_marginTop="6dp"
-        android:orientation="horizontal">
-
-        <Button
-            android:id="@+id/btnItineraire"
-            style="@style/Widget.Material3.Button.OutlinedButton"
-            android:layout_width="0dp"
-            android:layout_height="48dp"
-            android:layout_weight="1"
-            android:text="@string/btn_itineraire" />
-
-        <Button
-            android:id="@+id/btnJsonApi"
-            style="@style/Widget.Material3.Button.OutlinedButton"
-            android:layout_width="0dp"
-            android:layout_height="48dp"
-            android:layout_marginStart="8dp"
-            android:layout_weight="1"
-            android:text="@string/btn_doc_api" />
-    </LinearLayout>
+        android:text="@string/btn_itineraire" />
 
     <Button
         android:id="@+id/btnPatientLogout"
