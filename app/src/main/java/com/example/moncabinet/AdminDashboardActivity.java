@@ -100,9 +100,11 @@ public class AdminDashboardActivity extends AppCompatActivity {
 
     private void proposerAction(RendezVous rdv) {
         String[] actions = {"Annuler ce rendez-vous", "Fermer (ou rouvrir) le créneau", "Appeler le patient"};
+        // setMessage() et setItems() se disputent la meme zone du dialogue : la liste
+        // n'apparaitrait pas. Les informations du RDV vont donc dans le titre.
         new AlertDialog.Builder(this)
-                .setTitle(rdv.getHeure() + " · " + rdv.getPatient())
-                .setMessage(rdv.getMotif() + "\n" + rdv.getTelephone())
+                .setTitle(rdv.getHeure() + " · " + rdv.getPatient() + "\n"
+                        + rdv.getMotif() + " · " + rdv.getTelephone())
                 .setItems(actions, (dialog, which) -> {
                     if (which == 0) {
                         db.annulerRendezVous(rdv.getId(), 0);

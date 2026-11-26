@@ -59,11 +59,11 @@ public class RdvAdapter extends BaseAdapter {
         String datePrise = rdv.getDatePrise() == null || rdv.getDatePrise().length() < 10
                 ? rdv.getDatePrise() : rdv.getDatePrise().substring(0, 10);
         h.badge.setText(rdv.getHeure());
-        // Cote secretaire : on veut savoir QUI vient. Cote patient : on veut savoir QUAND.
+        // Cote secretaire : on veut savoir QUI vient. Cote patient : on veut savoir QUAND et OU.
         h.patient.setText(vueSecretaire ? rdv.getPatient() : CabinetDbHelper.libelleJour(rdv.getJour()));
-        h.motif.setText(vueSecretaire ? rdv.getMotif() : rdv.getPatient());
+        h.motif.setText(rdv.getMotif());
         h.infos.setText(vueSecretaire ? rdv.getTelephone() + " · pris le " + datePrise
-                : rdv.getHeure() + " · " + rdv.getMotif());
+                : "Dr Abd Raouf Rachdi · Sidi Bouzid");
         h.jour.setText(vueSecretaire ? CabinetDbHelper.libelleJour(rdv.getJour()) : "y aller");
         return convertView;
     }

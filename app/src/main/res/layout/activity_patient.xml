@@ -1,15 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- Pas de ScrollView : une GridView placee dans une ScrollView ne se laisse plus defiler
+     et les boutons du bas devenaient inaccessibles. C'est la grille des creneaux qui
+     porte layout_height="0dp" + layout_weight="1" : elle prend l'espace restant. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/app_background"
-    android:fillViewport="true">
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="16dp">
+    android:orientation="vertical"
+    android:padding="12dp">
 
         <TextView
             android:id="@+id/txtPatientTitre"
@@ -60,9 +58,10 @@
         <GridView
             android:id="@+id/gridCreneaux"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="0dp"
+            android:layout_weight="1"
             android:layout_marginTop="8dp"
-            android:columnWidth="92dp"
+            android:columnWidth="86dp"
             android:gravity="center"
             android:horizontalSpacing="8dp"
             android:numColumns="auto_fit"
@@ -116,4 +115,3 @@
             android:text="@string/btn_deconnexion" />
 
     </LinearLayout>
-</ScrollView>
