@@ -46,13 +46,19 @@ public class WebViewActivity extends AppCompatActivity {
     // Le JSON arrive sur une seule ligne, illisible : on le resume champ par champ,
     // puis on le montre en entier et indente, pour rester la preuve de l'appel reel.
     private void afficherReponseApi(final WebView webView) {
+        // Le contenu est en general deja en memoire : ce premier ecran ne reste visible
+        // que lorsque l'app n'a pas encore parle au serveur.
+        webView.loadDataWithBaseURL(null, page("<h2>Chargement de la réponse…</h2>"),
+                "text/html; charset=utf-8", "utf-8", null);
         new Thread(() -> {
             String contenu;
             try {
                 contenu = pageExplicative(AdresseService.reponseBrute());
             } catch (Exception e) {
-                contenu = page("<h2>Réponse illisible</h2><p>" + chapper(e.getMessage())
-                        + "</p><p>Le serveur n'a pas repondu : verifie la connexion.</p>");
+                String raison = e.getMessage() == null ? e.toString() : e.getMessage();
+                contenu = page("<h2>Réponse illisible</h2><p>" + chapper(raison)
+                        + "</p><p>Le serveur n'a pas repondu : verifie la connexion, puis refais "
+                        + "un appel « Itinéraire » pour recuperer une reponse.</p>");
             }
             final String html = contenu;
             runOnUiThread(() ->

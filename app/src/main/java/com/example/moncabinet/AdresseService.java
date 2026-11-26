@@ -36,6 +36,7 @@ public class AdresseService {
 
     private static Lieu cabinet;
     private static String derniereUrlJson = urlRecherche(REQUETE_CABINET);
+    private static String derniereReponseBrute;
 
     public static class LieuIntrouvable extends IOException {
         LieuIntrouvable() {
@@ -54,7 +55,9 @@ public class AdresseService {
         String url = urlRecherche(texte);
         derniereUrlJson = url;
         try {
-            JSONArray resultats = new JSONArray(lire(url));
+            String corps = lire(url);
+            derniereReponseBrute = corps;
+            JSONArray resultats = new JSONArray(corps);
             if (resultats.length() == 0) throw new LieuIntrouvable();
             JSONObject lieu = resultats.optJSONObject(0);
             return new Lieu(nomCourt(lieu.optString("display_name"), texte),
@@ -80,8 +83,10 @@ public class AdresseService {
         return derniereUrlJson;
     }
 
-    // Le corps de la derniere reponse, brut, pour l'ecran "Reponse JSON".
+    // Le corps de la derniere reponse est garde en memoire : l'ecran « Reponse JSON » l'affiche
+    // sans rappeler le serveur, donc instantanement et meme sans connexion.
     public static String reponseBrute() throws IOException {
+        if (derniereReponseBrute != null) return derniereReponseBrute;
         return lire(derniereUrlJson);
     }
 
