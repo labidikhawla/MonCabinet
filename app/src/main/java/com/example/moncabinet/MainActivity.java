@@ -20,7 +20,7 @@ public class MainActivity extends AppCompatActivity {
 
     private EditText etEmail, etPassword;
     private Button btnToggleTheme;
-    private UserDbHelper db;
+    private CabinetDbHelper db;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -36,7 +36,7 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        db = new UserDbHelper(this);
+        db = new CabinetDbHelper(this);
         etEmail = findViewById(R.id.etEmail);
         etPassword = findViewById(R.id.etPassword);
         Button btnLogin = findViewById(R.id.btnLogin);
@@ -88,9 +88,10 @@ public class MainActivity extends AppCompatActivity {
 
         Intent intent;
         if (user.getRole() == Role.ADMIN) {
+            // Le secretaire ne reserve pas : it gère l'agenda.
             intent = new Intent(this, AdminDashboardActivity.class);
         } else {
-            intent = new Intent(this, UserDashboardActivity.class);
+            intent = new Intent(this, PatientDashboardActivity.class);
         }
         intent.putExtra("user_id", user.getId());
         intent.putExtra("user_name", user.getFullName());

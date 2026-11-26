@@ -2,7 +2,8 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/app_background">
+    android:background="@color/app_background"
+    android:fillViewport="true">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -11,62 +12,86 @@
         android:padding="24dp">
 
         <TextView
-            android:layout_width="match_parent"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="24dp"
+            android:layout_marginTop="16dp"
             android:text="@string/titre_register"
             android:textColor="@color/text_primary"
-            android:textSize="26sp"
+            android:textSize="@dimen/text_size_title"
             android:textStyle="bold" />
 
         <EditText
             android:id="@+id/etName"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="12dp"
+            android:layout_marginTop="18dp"
+            android:background="@drawable/fond_carte"
             android:hint="@string/hint_nom"
-            android:importantForAutofill="no"
             android:inputType="textPersonName"
-            android:textColor="@color/text_primary" />
+            android:padding="14dp"
+            android:textColor="@color/text_primary"
+            android:textColorHint="@color/text_secondary" />
 
         <EditText
             android:id="@+id/etRegisterEmail"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="12dp"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/fond_carte"
             android:hint="@string/hint_email"
-            android:importantForAutofill="no"
             android:inputType="textEmailAddress"
-            android:textColor="@color/text_primary" />
+            android:padding="14dp"
+            android:textColor="@color/text_primary"
+            android:textColorHint="@color/text_secondary" />
+
+        <EditText
+            android:id="@+id/etRegisterTelephone"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/fond_carte"
+            android:hint="@string/hint_telephone"
+            android:inputType="phone"
+            android:padding="14dp"
+            android:textColor="@color/text_primary"
+            android:textColorHint="@color/text_secondary" />
 
         <EditText
             android:id="@+id/etRegisterPassword"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="16dp"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/fond_carte"
             android:hint="@string/hint_mot_de_passe_8"
-            android:importantForAutofill="no"
             android:inputType="textPassword"
-            android:textColor="@color/text_primary" />
+            android:padding="14dp"
+            android:textColor="@color/text_primary"
+            android:textColorHint="@color/text_secondary" />
 
         <TextView
-            android:layout_width="match_parent"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
             android:text="@string/label_ville_preferee"
             android:textColor="@color/text_secondary"
-            android:textSize="14sp" />
+            android:textSize="@dimen/text_size_small" />
 
+        <!-- Spinner alimente par <string-array name="wilayas"> : le cours sur les vues simples. -->
         <Spinner
-            android:id="@+id/spinnerVille"
+            android:id="@+id/spinnerWilaya"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="20dp"
-            android:entries="@array/villes_tunisiennes" />
+            android:layout_height="52dp"
+            android:layout_marginTop="6dp"
+            android:background="@drawable/fond_carte"
+            android:entries="@array/wilayas"
+            android:padding="10dp" />
 
         <Button
             android:id="@+id/btnRegister"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="@dimen/button_height"
+            android:layout_marginTop="22dp"
             android:text="@string/btn_inscrire" />
+
     </LinearLayout>
 </ScrollView>

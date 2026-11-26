@@ -9,6 +9,7 @@ import android.widget.TextView;
 
 import java.util.List;
 
+// Liste des comptes, vue par le secretaire (row_user.xml).
 public class UserAdapter extends BaseAdapter {
 
     private final Context context;
@@ -47,8 +48,8 @@ public class UserAdapter extends BaseAdapter {
         TextView email = row.findViewById(R.id.tvUserEmail);
         TextView role = row.findViewById(R.id.tvUserRole);
         name.setText(user.getFullName());
-        email.setText(user.getEmail());
-        role.setText("Rôle : " + user.getRole().name());
+        email.setText(user.getEmail() + " · " + user.getTelephone());
+        role.setText(user.getRole() == Role.ADMIN ? "Secrétaire" : "Patient · " + user.getWilaya());
         return row;
     }
 }

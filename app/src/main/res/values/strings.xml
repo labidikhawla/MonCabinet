@@ -61,4 +61,6 @@
     <string name="titre_webview">Carte du cabinet (OpenStreetMap)</string>
     <string name="btn_retour">Retour</string>
 
+    <string name="btn_doc_api">Réponse JSON de Nominatim (crue)</string>
+
 </resources>

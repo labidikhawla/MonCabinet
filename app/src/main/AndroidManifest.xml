@@ -28,7 +28,7 @@
             android:name=".RegisterActivity"
             android:exported="false" />
         <activity
-            android:name=".UserDashboardActivity"
+            android:name=".PatientDashboardActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
@@ -36,6 +36,10 @@
             android:exported="false" />
         <activity
             android:name=".WebViewActivity"
+            android:exported="false" />
+
+            <activity
+            android:name=".MesRendezVousActivity"
             android:exported="false" />
 
     </application>

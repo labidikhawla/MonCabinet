@@ -7,43 +7,78 @@
     android:padding="16dp">
 
     <TextView
-        android:id="@+id/tvAdminTitle"
+        android:id="@+id/txtAdminTitre"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="@string/titre_admin"
         android:textColor="@color/text_primary"
-        android:textSize="22sp"
+        android:textSize="@dimen/text_size_title"
         android:textStyle="bold" />
 
     <TextView
-        android:id="@+id/tvCount"
+        android:id="@+id/txtStats"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="2dp"
+        android:layout_marginTop="4dp"
+        android:text="@string/label_stats"
         android:textColor="@color/text_secondary"
-        android:textSize="14sp" />
+        android:textSize="@dimen/text_size_small" />
+
+    <!-- Spinner rempli par un ArrayAdapter : un jour, une liste de rendez-vous. -->
+    <Spinner
+        android:id="@+id/spinnerJourAdmin"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:layout_marginTop="14dp"
+        android:background="@drawable/fond_carte"
+        android:padding="8dp" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:text="@string/label_rdv_jour"
+        android:textColor="@color/text_primary"
+        android:textSize="@dimen/text_size_medium"
+        android:textStyle="bold" />
 
     <ListView
-        android:id="@+id/listUsers"
+        android:id="@+id/listRdvAdmin"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_marginTop="12dp"
         android:layout_weight="1"
+        android:layout_marginTop="8dp"
         android:divider="@color/diviseur"
-        android:dividerHeight="1dp" />
+        android:dividerHeight="8dp" />
 
-    <Button
-        android:id="@+id/btnAdminMeteo"
+    <TextView
+        android:id="@+id/txtAideAdmin"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:text="@string/btn_meteo" />
+        android:layout_marginTop="8dp"
+        android:text="Touche un rendez-vous pour l\'annuler, appeler le patient ou fermer le créneau."
+        android:textColor="@color/text_secondary"
+        android:textSize="12sp" />
+
+    <Button
+        android:id="@+id/btnGenererSemaine"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/button_height"
+        android:layout_marginTop="10dp"
+        android:text="@string/btn_generer" />
+
+    <Button
+        android:id="@+id/btnPatients"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/button_height"
+        android:layout_marginTop="8dp"
+        android:text="@string/btn_tous_patients" />
 
     <Button
         android:id="@+id/btnAdminLogout"
-        style="@style/Widget.Material3.Button.OutlinedButton"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="6dp"
+        android:layout_height="@dimen/button_height"
+        android:layout_marginTop="8dp"
         android:text="@string/btn_deconnexion" />
+
 </LinearLayout>
